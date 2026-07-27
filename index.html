@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALOTRADOSBAND — Sitio oficial</title>
+
+  <!-- Tipografías: puedes cambiarlas fácilmente aquí -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <a href="index.html" class="navbar__logo">ALOTRA<span>DOSBAND</span></a>
+    <nav>
+      <ul class="navbar__links">
+        <li><a href="index.html" class="is-active">Inicio</a></li>
+        <li><a href="index.html#sinopsis">Sinopsis</a></li>
+        <li><a href="index.html#miembros">Miembros</a></li>
+        <li><a href="personajes.html">Todos los personajes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__beams" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+
+    <p class="hero__eyebrow">Webcómic — funciones cada 3 años</p>
+    <h1 class="hero__title">ALOTRADOSBAND</h1>
+    <p class="hero__jp">fredd.li</p>
+    <p class="hero__sub">Alocados y trabados</p>
+
+    <div class="hero__cta">
+      <a href="#sinopsis" class="btn">Ver sinopsis</a>
+      <a href="personajes.html" class="btn btn--solid">Conocer a la banda</a>
+    </div>
+  </section>
+
+  <!-- ============ SINOPSIS ============ -->
+  <section id="sinopsis" class="section--paper">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">Nota de prensa</p>
+        <h2 class="section__title section__title--dark">El exito les sigue, pero son mas rapidos</h2>
+      </div>
+
+      <div class="synopsis">
+        <p class="synopsis__text">
+        4 adolescentes, los menos maduros de la ciudad (probablemente) buscan
+        juntarse para la creacion de una banda musical, ellos 4 juntos a demas
+        personas viven sus aventuras en esta ciudad donde las estrellas menos brillan
+        y se apagan mas rapido.
+        </p>
+        <p class="synopsis__closing">La próxima función empieza cuando el creador se muera</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARRUSEL DE MIEMBROS PRINCIPALES ============ -->
+  <section id="miembros">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">Line-up</p>
+        <h2 class="section__title">Miembros principales</h2>
+      </div>
+
+      <div class="carousel">
+        <div class="carousel__viewport">
+          <!-- Las tarjetas se generan automáticamente desde js/data.js -->
+          <div class="carousel__track" data-carousel-track></div>
+        </div>
+
+        <div class="carousel__controls">
+          <button class="carousel__btn" data-carousel-prev aria-label="Personaje anterior">‹</button>
+          <div class="carousel__dots" data-carousel-dots></div>
+          <button class="carousel__btn" data-carousel-next aria-label="Siguiente personaje">›</button>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top: 3rem;">
+        <a href="personajes.html" class="btn">Ver el reparto completo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:0.6rem;">
+      <span>© ALOTRADOSBAND — webcómic</span>
+      <span>Actualizado cada luna llena</span>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL / FICHA DE PERSONAJE ============
+       Se reutiliza tanto para los miembros del carrusel como
+       para cualquier tarjeta de personaje que se agregue. -->
+  <div class="modal-overlay" data-modal-overlay>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+      <div class="modal-card__photo">
+        <img data-modal-photo src="" alt="">
+      </div>
+      <div class="modal-card__body">
+        <button class="modal-card__close" data-modal-close aria-label="Cerrar ficha">✕</button>
+        <p class="modal-card__role" data-modal-role></p>
+        <h3 class="modal-card__name" id="modal-name" data-modal-name></h3>
+        <p class="modal-card__quote" data-modal-quote></p>
+        <p class="modal-card__desc" data-modal-desc></p>
+        <div class="modal-card__stats">
+          <div><span class="label">Edad</span><span data-modal-edad></span></div>
+          <div><span class="label">Habilidad</span><span data-modal-habilidad></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

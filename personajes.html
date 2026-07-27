@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALOTRADOSBAND — Personajes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="navbar">
+        <a href="index.html" class="navbar__logo">ALOTRA<span>DOSBAND</span></a>
+        <nav>
+            <ul class="navbar__links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#sinopsis">Sinopsis</a></li>
+                <li><a href="personajes.html" class="is-active">Personajes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ============ HERO DE LA PÁGINA ============ -->
+    <section class="page-hero">
+        <p class="page-hero__eyebrow">Reparto completo</p>
+        <h1 class="page-hero__title">Toda la banda</h1>
+    </section>
+
+    <!-- ============ 4 PERSONAJES PRINCIPALES ============ -->
+    <section>
+        <div class="wrap">
+            <div class="section__head">
+                <p class="section__eyebrow">Line-up</p>
+                <h2 class="section__title">Miembros principales</h2>
+            </div>
+
+            <!-- Se llena automáticamente desde js/data.js (PERSONAJES_PRINCIPALES) -->
+            <div class="cast-grid" data-cast-main></div>
+        </div>
+    </section>
+
+    <!-- ============ 4 PERSONAJES SECUNDARIOS (hover swap) ============ -->
+    <section class="section--paper">
+        <div class="wrap">
+            <div class="section__head">
+                <p class="section__eyebrow">Alrededor del escenario</p>
+                <h2 class="section__title section__title--dark">Personajes secundarios</h2>
+                <p style="font-family: var(--font-mono); font-size:0.8rem; margin-top:0.6rem; color:#555;">
+                    "Sin las trompetas no hay orquesta" 
+                </p>
+            </div>
+
+            <!-- Se llena automáticamente desde js/data.js (PERSONAJES_SECUNDARIOS) -->
+            <div class="cast-grid cast-grid--secondary" data-cast-secondary></div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:0.6rem;">
+            <span>© ALOTRADOSBAND — webcómic</span>
+            <span>Actualizado cada nunca</span>
+        </div>
+    </footer>
+
+    <!-- ============ MODAL / FICHA DE PERSONAJE ============ -->
+    <div class="modal-overlay" data-modal-overlay>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+            <div class="modal-card__photo">
+                <img data-modal-photo src="" alt="">
+            </div>
+            <div class="modal-card__body">
+                <button class="modal-card__close" data-modal-close aria-label="Cerrar ficha">✕</button>
+                <p class="modal-card__role" data-modal-role></p>
+                <h3 class="modal-card__name" id="modal-name" data-modal-name></h3>
+                <p class="modal-card__quote" data-modal-quote></p>
+                <p class="modal-card__desc" data-modal-desc></p>
+                <div class="modal-card__stats">
+                    <div><span class="label">Edad</span><span data-modal-edad></span></div>
+                    <div><span class="label">Habilidad</span><span data-modal-habilidad></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,735 @@
+/* ============================================================
+   STYLE.CSS — Plantilla visual de "KUROSHIO"
+   ------------------------------------------------------------
+   Guía rápida para editar en Visual Studio:
+   1. Los colores están todos en :root (arriba). Cambia ahí y se
+      actualiza en toda la página.
+   2. Las tipografías se cargan desde Google Fonts en el <head>
+      de cada HTML.
+   3. Cada sección del CSS está separada por comentarios grandes.
+   ============================================================ */
+
+/* ---------- 1. TOKENS DE DISEÑO ---------- */
+:root {
+    /* Paleta */
+    --color-bg: #121018;
+    /* fondo principal, "escenario" oscuro */
+    --color-bg-soft: #1a1725;
+    /* fondo secundario, tarjetas oscuras */
+    --color-paper: #f5f2ec;
+    /* blanco "papel", fondo claro / texto sobre oscuro */
+    --color-red: #d21f3c;
+    /* rojo sangre / luz de escenario */
+    --color-red-dim: #7d1526;
+    --color-blue: #2338a8;
+    /* azul tinta */
+    --color-blue-dim: #16205e;
+    --color-purple: #7b2fd6;
+    /* morado neón */
+    --color-purple-dim: #4a1c85;
+    --color-text-dim: #b6b1c4;
+    /* texto secundario sobre fondo oscuro */
+
+    /* Tipografías */
+    --font-display: "Anton", "Arial Narrow", sans-serif;
+    /* titulares grandes, estilo cartel */
+    --font-accent: "Shippori Mincho", serif;
+    /* acentos con espíritu japonés */
+    --font-body: "Noto Sans JP", "Helvetica Neue", sans-serif;
+    /* texto de lectura */
+    --font-mono: "JetBrains Mono", "Courier New", monospace;
+    /* datos, etiquetas, ficha técnica */
+
+    /* Layout */
+    --max-width: 1180px;
+    --radius: 4px;
+}
+
+/* ---------- 2. RESET BÁSICO ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-paper);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.wrap {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Respeta si el usuario prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ---------- 3. BARRA DE NAVEGACIÓN ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.5rem;
+    background: rgba(18, 16, 24, 0.85);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(245, 242, 236, 0.12);
+}
+
+.navbar__logo {
+    font-family: var(--font-display);
+    letter-spacing: 0.06em;
+    font-size: 1.4rem;
+    color: var(--color-paper);
+}
+
+.navbar__logo span {
+    color: var(--color-red);
+}
+
+.navbar__links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.navbar__links a {
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.navbar__links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-red), var(--color-purple));
+    transition: width 0.25s ease;
+}
+
+.navbar__links a:hover::after,
+.navbar__links a:focus-visible::after,
+.navbar__links a.is-active::after {
+    width: 100%;
+}
+
+.navbar__links a:focus-visible,
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 3px;
+}
+
+/* ---------- 4. HERO (portada tipo cartel de concierto) ---------- */
+.hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 1.5rem 4rem;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Firma visual: tres haces de luz de escenario cruzados en rojo/azul/morado */
+.hero__beams {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.hero__beams span {
+    position: absolute;
+    top: -20%;
+    width: 38vw;
+    height: 160%;
+    opacity: 0.35;
+    mix-blend-mode: screen;
+    filter: blur(2px);
+}
+
+.hero__beams span:nth-child(1) {
+    left: 8%;
+    background: linear-gradient(180deg, var(--color-red), transparent 70%);
+    transform: rotate(12deg);
+}
+
+.hero__beams span:nth-child(2) {
+    left: 38%;
+    background: linear-gradient(180deg, var(--color-blue), transparent 70%);
+    transform: rotate(-8deg);
+}
+
+.hero__beams span:nth-child(3) {
+    left: 66%;
+    background: linear-gradient(180deg, var(--color-purple), transparent 70%);
+    transform: rotate(16deg);
+}
+
+.hero__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+    margin-bottom: 1.2rem;
+}
+
+.hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 12vw, 8.5rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    background: linear-gradient(100deg, var(--color-paper) 40%, var(--color-red) 60%, var(--color-purple) 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero__jp {
+    font-family: var(--font-accent);
+    font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+    margin-top: 1rem;
+    color: var(--color-paper);
+}
+
+.hero__sub {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--color-text-dim);
+    margin-top: 0.4rem;
+    letter-spacing: 0.05em;
+}
+
+.hero__cta {
+    margin-top: 2.6rem;
+    display: inline-flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.8rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-paper);
+    background: transparent;
+    color: var(--color-paper);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn--solid {
+    background: linear-gradient(100deg, var(--color-red), var(--color-purple));
+    border-color: transparent;
+}
+
+.btn--solid:hover {
+    filter: brightness(1.1);
+}
+
+/* ---------- 5. SECCIONES GENERALES ---------- */
+section {
+    padding: 5.5rem 0;
+}
+
+.section__head {
+    margin-bottom: 2.8rem;
+}
+
+.section__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-red);
+}
+
+.section__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    letter-spacing: 0.01em;
+    margin-top: 0.4rem;
+}
+
+.section__title--dark {
+    color: var(--color-bg);
+}
+
+.section--paper {
+    background: var(--color-paper);
+    color: var(--color-bg);
+}
+
+.section--paper .section__eyebrow {
+    color: var(--color-blue);
+}
+
+/* ---------- 6. SINOPSIS ---------- */
+.synopsis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.synopsis__text {
+    font-size: 1.05rem;
+    color: var(--color-bg);
+    max-width: 62ch;
+}
+
+.synopsis__closing {
+    margin-top: 1.6rem;
+    font-family: var(--font-accent);
+    font-size: 1.15rem;
+    color: var(--color-red);
+}
+
+/* ---------- 7. CARRUSEL DE PERSONAJES PRINCIPALES ---------- */
+.carousel {
+    position: relative;
+}
+
+.carousel__viewport {
+    overflow: hidden;
+}
+
+.carousel__track {
+    display: flex;
+    gap: 1.5rem;
+    transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.carousel__controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.carousel__btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--color-paper);
+    background: transparent;
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.carousel__btn:hover {
+    background: var(--color-paper);
+    color: var(--color-bg);
+}
+
+.carousel__dots {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.carousel__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(245, 242, 236, 0.3);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.carousel__dot.is-active {
+    background: var(--color-red);
+}
+
+/* ---------- 8. TARJETA "BACKSTAGE PASS" (elemento firma) ----------
+   Se usa para los personajes principales: simula un pase de
+   backstage plastificado, con borde perforado arriba y un
+   "código de barras" con datos abajo.
+------------------------------------------------------------------ */
+.pass-card {
+    flex: 0 0 clamp(230px, 26vw, 280px);
+    scroll-snap-align: start;
+    background: var(--color-bg-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(245, 242, 236, 0.1);
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.pass-card:hover,
+.pass-card:focus-visible {
+    transform: translateY(-6px);
+}
+
+.pass-card[data-color="red"]:hover {
+    border-color: var(--color-red);
+}
+
+.pass-card[data-color="blue"]:hover {
+    border-color: var(--color-blue);
+}
+
+.pass-card[data-color="purple"]:hover {
+    border-color: var(--color-purple);
+}
+
+.pass-card__perf {
+    height: 12px;
+    background-image: radial-gradient(circle, var(--color-bg) 2.5px, transparent 2.6px);
+    background-size: 14px 14px;
+    background-position: center;
+    background-color: var(--color-bg-soft);
+}
+
+.pass-card__photo {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+}
+
+.pass-card__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.pass-card:hover .pass-card__photo img {
+    transform: scale(1.06);
+}
+
+.pass-card__body {
+    padding: 1rem 1.1rem 1.2rem;
+}
+
+.pass-card__role {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.pass-card[data-color="red"] .pass-card__role {
+    color: var(--color-red);
+}
+
+.pass-card[data-color="blue"] .pass-card__role {
+    color: #6c85ff;
+}
+
+.pass-card[data-color="purple"] .pass-card__role {
+    color: #b98bff;
+}
+
+.pass-card__name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
+    margin-top: 0.15rem;
+}
+
+.pass-card__barcode {
+    margin-top: 0.9rem;
+    height: 22px;
+    background: repeating-linear-gradient(90deg,
+            var(--color-paper) 0 2px,
+            transparent 2px 5px);
+    opacity: 0.5;
+}
+
+.pass-card__id {
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--color-text-dim);
+    letter-spacing: 0.05em;
+}
+
+/* ---------- 9. GRID DE PERSONAJES (página personajes.html) ---------- */
+.cast-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.4rem;
+}
+
+.cast-grid--secondary {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 900px) {
+
+    .cast-grid,
+    .cast-grid--secondary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+
+    .cast-grid,
+    .cast-grid--secondary {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tarjeta secundaria con intercambio de foto al pasar el cursor */
+.hover-card {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(245, 242, 236, 0.1);
+    background: var(--color-bg-soft);
+}
+
+.hover-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hover-card img.img-alt {
+    opacity: 0;
+}
+
+.hover-card:hover img.img-base,
+.hover-card:focus-visible img.img-base {
+    opacity: 0;
+}
+
+.hover-card:hover img.img-alt,
+.hover-card:focus-visible img.img-alt {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.hover-card__label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.9rem 1rem;
+    background: linear-gradient(0deg, rgba(18, 16, 24, 0.92), transparent);
+}
+
+.hover-card__label .role {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+}
+
+.hover-card__label .name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+}
+
+/* ---------- 10. FICHA DE PERSONAJE (modal) ---------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 8, 13, 0.82);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.modal-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    width: min(760px, 100%);
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--color-bg-soft);
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    transform: translateY(16px);
+    transition: transform 0.25s ease;
+    border: 1px solid rgba(245, 242, 236, 0.12);
+}
+
+.modal-overlay.is-open .modal-card {
+    transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+    .modal-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+.modal-card__photo {
+    background: var(--color-bg);
+}
+
+.modal-card__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 220px;
+}
+
+.modal-card__body {
+    padding: 2rem 1.8rem;
+    position: relative;
+}
+
+.modal-card__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--color-paper);
+    background: transparent;
+    color: var(--color-paper);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.modal-card__role {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.modal-card__name {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    margin-top: 0.2rem;
+}
+
+.modal-card__quote {
+    font-family: var(--font-accent);
+    color: var(--color-text-dim);
+    margin-top: 0.8rem;
+    font-size: 1.02rem;
+}
+
+.modal-card__desc {
+    margin-top: 1.3rem;
+    font-size: 0.95rem;
+    max-width: 46ch;
+}
+
+.modal-card__stats {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+
+.modal-card__stats div {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.modal-card__stats span.label {
+    color: var(--color-text-dim);
+    min-width: 90px;
+}
+
+/* ---------- 11. FOOTER ---------- */
+.site-footer {
+    padding: 2.5rem 0;
+    border-top: 1px solid rgba(245, 242, 236, 0.12);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-dim);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+/* ---------- 12. HERO SECUNDARIO (para personajes.html) ---------- */
+.page-hero {
+    padding: 7rem 0 3rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(245, 242, 236, 0.1);
+}
+
+.page-hero__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-purple);
+}
+
+.page-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    margin-top: 0.4rem;
+}
